@@ -8,17 +8,22 @@ const App = () => {
   const [error, setError] = useState(null);
   const [data, setData] = useState([]);
   const [searchValue, setSearchValue] = useState("");
+  const [searchedQuery, setSearchedQuery] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if(!searchValue.trim()) return;
+    
+    const query = searchValue.trim();
+    if(!query) return;
+    
+    setSearchedQuery(query);
+    
     setSearchValue("");
     setLoading(true);
     setError(null);
+    
     try {
-      // const response = await fetch(`https://www.omdbapi.com/?s=${searchValue}&apikey=fdabc178`);
-      const response = await fetch(`https://www.omdbapi.com/?s=${searchValue}&apikey=${movieApikey}`);
-      console.log(response)
+      const response = await fetch(`https://www.omdbapi.com/?s=${query}&apikey=${movieApikey}`);
       if(!response.ok){
         throw new Error(`server error, status: ${response.status}`)
       }
@@ -29,10 +34,6 @@ const App = () => {
     }finally{
       setLoading(false);
     }
-    // const searchData = async() => {
-    // }
-
-    // searchData();
   }
   
   return (
@@ -52,6 +53,7 @@ const App = () => {
           loading={loading}
           error={error}
           data={data}
+          searchValue={searchedQuery}
         />
       </div>
     </section>
