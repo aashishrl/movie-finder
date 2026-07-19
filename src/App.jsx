@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ShowList from './components/ShowList';
+import ShowDetail from './components/ShowDetail';
 
 const movieApikey = import.meta.env.VITE_MOVIE_API_KEY;
 
@@ -9,6 +10,8 @@ const App = () => {
   const [data, setData] = useState([]);
   const [searchValue, setSearchValue] = useState("");
   const [searchedQuery, setSearchedQuery] = useState("");
+
+  const [selectedMovie, setSelectedMovie] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,8 +57,11 @@ const App = () => {
           error={error}
           data={data}
           searchValue={searchedQuery}
+          onMovieSelect={setSelectedMovie}
         />
       </div>
+
+      <ShowDetail movieDetail={selectedMovie}/>
     </section>
   )
 }

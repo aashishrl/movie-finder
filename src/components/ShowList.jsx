@@ -1,6 +1,6 @@
 const apikey = import.meta.env.VITE_MOVIE_API_KEY;
 
-const ShowList = ({loading, error, data, searchValue}) => {
+const ShowList = ({loading, error, data, searchValue, onMovieSelect}) => {
 //   if(loading){
 //     return <p>Loading...</p>
 //   }
@@ -14,12 +14,11 @@ const ShowList = ({loading, error, data, searchValue}) => {
     const handleMovieClick = async (id) => {
         try{
             const response = await fetch(`https://www.omdbapi.com/?i=${id}&apikey=${apikey}`)
-            // https://www.omdbapi.com/?i=tt3896198&apikey=fdabc178
             if(!response.ok) {
                 throw new Error(`server error with status: ${response.status}`)
             }
             const movieDetails = await response.json();
-            console.log(movieDetails)
+            onMovieSelect(movieDetails)
         }
         catch(error){
             console.log(error.message);
