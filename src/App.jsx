@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import ShowList from './components/ShowList';
 import ShowDetail from './components/ShowDetail';
+// import { anotherMovie, movie, MovieContext } from './movieContext';
+import { MovieProvider } from './movieContext';
+import Header from './components/Header';
 
 const movieApikey = import.meta.env.VITE_MOVIE_API_KEY;
 
@@ -40,29 +43,34 @@ const App = () => {
   }
   
   return (
-    <section className="min-h-screen p-10 bg-amber-200">
-      <div>
-        <form onSubmit={handleSubmit} className="flex gap-2 items-center">
-          <input 
-            type="text" 
-            value={searchValue} 
-            onChange={(e)=>setSearchValue(e.target.value)}
-            className="p-2 border border-black"/>
-          <button className="p-2 text-white bg-amber-700 border border-black" type="submit">Search</button>
-        </form>
-      </div>
-      <div className='mt-4 p-4 bg-white'>
-        <ShowList
-          loading={loading}
-          error={error}
-          data={data}
-          searchValue={searchedQuery}
-          onMovieSelect={setSelectedMovie}
-        />
-      </div>
+    <MovieProvider>
+      <section className="min-h-screen p-10 bg-amber-200">
+        <Header/>
+        <div>
+          <form onSubmit={handleSubmit} className="flex gap-2 items-center">
+            <input 
+              type="text" 
+              value={searchValue} 
+              onChange={(e)=>setSearchValue(e.target.value)}
+              className="p-2 border border-black"/>
+            <button className="p-2 text-white bg-amber-700 border border-black" type="submit">Search</button>
+          </form>
+        </div>
+        <div className='mt-4 p-4 bg-white'>
+          <ShowList
+            loading={loading}
+            error={error}
+            data={data}
+            searchValue={searchedQuery}
+            onMovieSelect={setSelectedMovie}
+          />
+        </div>
 
-      <ShowDetail movieDetail={selectedMovie}/>
-    </section>
+        <ShowDetail movieDetail={selectedMovie}/>
+      </section>
+    </MovieProvider>
+    // <MovieContext value={{movie, anotherMovie}}>
+    // </MovieContext>
   )
 }
 

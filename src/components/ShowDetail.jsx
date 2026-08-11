@@ -6,6 +6,7 @@ const ShowDetail = ({movieDetail}) => {
             <div className="absolute top-0 right-0 h-full w-100 p-4 text-white bg-black">
                 <img 
                 src={movieDetail.Poster}
+
                 onError={e=>e.target.src="/img-placeholder.png"}
                 alt="" srcset="" 
                 className="w-full h-65 object-cover"
